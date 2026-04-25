@@ -1,4 +1,4 @@
-# 3D MedDiffusion: A 3D Medical Diffusion Model for Controllable and High-quality Medical Image Generation
+# Medical Image Generation
 
 ## Paper Abstract
 The generation of medical images presents significant challenges due to their high-resolution and three-dimensional nature. Existing methods often yield suboptimal performance in generating high-quality 3D medical images, and there is currently no universal generative framework for medical imaging.
@@ -7,31 +7,16 @@ In this paper, we introduce the 3D Medical Diffusion (3D MedDiffusion) model for
 Additionally, we design a new noise estimator to capture both local details and global structure information during diffusion denoising process.
 3D MedDiffusion can generate fine-detailed, high-resolution images (up to 512x512x512) and effectively adapt to various downstream tasks as it is trained on large-scale datasets covering CT and MRI modalities and different anatomical regions (from head to leg).
 Experimental results demonstrate that 3D MedDiffusion surpasses state-of-the-art methods in generative quality and exhibits strong generalizability across tasks such as sparse-view CT reconstruction, fast MRI reconstruction, and data augmentation.
+file:///D:/project%20selection/3D_MedDiffusion_A_3D_Medical_Latent_Diffusion_Model_for_Controllable_and_High-Quality_Medical_Image_Generation.pdf
 
-## Installation
-```
-## Clone this repo
-git clone https://github.com/ShanghaiTech-IMPACT/3D-MedDiffusion.git
-
-
-# Setup the environment
-conda create -n 3DMedDiffusion python=3.11.11
-
-conda activate 3DMedDiffusion 
-
-pip install -r requirements.txt
-
-```
+---
 
 ## Training 
 ### PatchVolume Autoencoder — Stage 1
-
 ```
 ## 4x compression
 python train/train_PatchVolume.py --config config/PatchVolume_4x.yaml
 
-## 8x compression
-python train/train_PatchVolume.py --config config/PatchVolume_8x.yaml
 ```
 **Note:**  
 1. All training images should be normalized to `[-1, 1]`.  
@@ -45,9 +30,6 @@ python train/train_PatchVolume.py --config config/PatchVolume_8x.yaml
 ## 4x compression
 python train/train_PatchVolume_stage2.py --config config/PatchVolume_4x_s2.yaml
 
-## 8x compression
-python train/train_PatchVolume_stage2.py --config config/PatchVolume_8x_s2.yaml
-```
 
 **Note:** Set the `resume_from_checkpoint` in `PatchVolume_4x.yaml` / `PatchVolume_8x.yaml` to the checkpoint path from Stage 1 training.
 
@@ -63,10 +45,7 @@ torchrun --nnodes=1 --nproc_per_node=8 --master_port 29513 train/train_BiFlowNet
 ```
 
 ## Inference
-Generation using 8x downsampling
-```
-python evaluation/class_conditional_generation.py --AE-ckpt checkpoints/PatchVolume_8x_s2.ckpt --model-ckpt checkpoints/BiFlowNet_0453500.pt --output-dir input/your/save/dir
-```
+
 Generation using 4x downsampling
 ```
 python evaluation/class_conditional_generation_4x.py --AE-ckpt checkpoints/PatchVolume_4x_s2.ckpt --model-ckpt checkpoints/BiFlowNet_4x.pt --output-dir input/your/save/dir
@@ -79,6 +58,3 @@ python evaluation/class_conditional_generation_4x.py --AE-ckpt checkpoints/Patch
 The pretrained checkpoint is provided [here](https://drive.google.com/drive/folders/1h1Ina5iUkjfSAyvM5rUs4n1iqg33zB-J?usp=drive_link):
 
 Please download the checkpoints and put it to ./checkpoints.
-
-## Acknowledgements
-This repository builds upon the following excellent open-source projects: [LDMs](https://github.com/CompVis/latent-diffusion) and [medicaldiffusion](https://github.com/firasgit/medicaldiffusion). 
