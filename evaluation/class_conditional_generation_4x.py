@@ -15,13 +15,20 @@ import torchio as tio
 import numpy as np
 
 
-class_res_mapping={0:[(64,64,64),(32,64,64)],1:[(64,64,64),(128,128,128)],2:[(64,64,64),(128,64,64)],3:[(48,48,48)],4:[(48,48,48)],5:[(32,64,64)],6:[(16,80,80)]}
-spacing_mapping={0:[(1,1,1),(1,1,1)],1:[(1.25,1.25,1.25),(0.7,0.7,1)],2:[(1.25,1.25,1.25),(1.25,1.25,1.25)],3:[(1,1,1)],4:[(1,1,1)],5:[(1.2,1.2,2)],6:[(1,1,1)]}
-name_mapping = {0:'CTHeadNeck',1:'CTChestAbdomen',2:'CTLegs',3:'MRTIBrain',4:'MRT2Brain',5:'MRAbdomen',6:'MRKnee'}
+#class_res_mapping={0:[(64,64,64),(32,64,64)],1:[(64,64,64),(128,128,128)],2:[(64,64,64),(128,64,64)],3:[(48,48,48)],4:[(48,48,48)],5:[(32,64,64)],6:[(16,80,80)]}
+class_res_mapping = {
+    0: [(16,16,16)]
+}
+
+#spacing_mapping={0:[(1,1,1),(1,1,1)],1:[(1.25,1.25,1.25),(0.7,0.7,1)],2:[(1.25,1.25,1.25),(1.25,1.25,1.25)],3:[(1,1,1)],4:[(1,1,1)],5:[(1.2,1.2,2)],6:[(1,1,1)]}
+spacing_mapping = {
+    0: [(1,1,1)]
+}
+name_mapping = {
+    0: 'MRKnee'
+}
+#name_mapping = {0:'CTHeadNeck',1:'CTChestAbdomen',2:'CTLegs',3:'MRTIBrain',4:'MRT2Brain',5:'MRAbdomen',6:'MRKnee'}
 def main(args):
-
-
-
     torch.manual_seed(args.seed)
     torch.cuda.manual_seed_all(args.seed)
     import random
