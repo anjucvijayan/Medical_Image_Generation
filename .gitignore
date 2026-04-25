@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Conda / environments
+.env
+venv/
+.envrc
+
+# Training outputs
+outputs_stage1/
+outputs_stage2/
+diffusion_outputs/
+evaluation_outputs/
+
+# Medical datasets
+nii_files/
+nii_files_latents/
+singlecoil_train/
+
+# Model checkpoints
+*.ckpt
+*.pt
+*.pth
+
+# Tensorboard / logs
+lightning_logs/
+logs/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
